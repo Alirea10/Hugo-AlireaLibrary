@@ -1,0 +1,6 @@
+{{- $tone := partial "wiki/skill-value-tone.html" (dict "tone" (.Get 1) "position" .Position "shortcode" "value") -}}
+{{- with strings.TrimSpace (string (.Get 0)) -}}
+  <strong class="wiki-value wiki-value--{{ $tone }}">{{ . }}</strong>
+{{- else -}}
+  {{- errorf "%s: value requires text to highlight" .Position -}}
+{{- end -}}

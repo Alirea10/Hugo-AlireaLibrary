@@ -1,0 +1,10 @@
+<ul class="wiki-archive-records" role="list">
+  {{- range . }}
+  <li>
+    <a class="wiki-archive-record" href="{{ partial "permalink.gotmpl" (dict "to" .) }}">
+      <i class="far fa-file-alt" aria-hidden="true"></i>
+      <span>{{ .LinkTitle }}</span>
+    </a>
+  </li>
+  {{- end }}
+</ul>

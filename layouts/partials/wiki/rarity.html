@@ -1,0 +1,12 @@
+{{- $count := int .count -}}
+{{- if and (ge $count 1) (le $count 6) -}}
+  {{- $width := mul 24 $count -}}
+  <svg class="wiki-rarity" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{ $width }} 24" width="{{ $width }}" height="24" role="img" aria-label="{{ $count }} 星">
+    {{- range seq 0 (sub $count 1) }}
+      <g transform="translate({{ mul . 24 }} 0)">
+        <circle cx="12" cy="12" r="12" fill="#222" />
+        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="#fff" />
+      </g>
+    {{- end }}
+  </svg>
+{{- end -}}

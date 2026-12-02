@@ -1,0 +1,12 @@
+{{- if not .Site.Params.disableSearch }}
+  {{- with .Site.GetPage "/_relearn/searchpage/_relearn_searchpage" }}
+  <search class="wiki-catalog-search-landmark" aria-label="搜索馆藏">
+    <form class="wiki-catalog-search" action="{{ partial "permalink.gotmpl" (dict "to" .) }}" method="get">
+      <label class="a11y-only" for="wiki-catalog-query">搜索干员名称、编号或关键词</label>
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <input id="wiki-catalog-query" name="search-by" type="search" placeholder="搜索干员名称、编号或关键词" required>
+      <button type="submit">{{ T "Search" }}</button>
+    </form>
+  </search>
+  {{- end }}
+{{- end }}

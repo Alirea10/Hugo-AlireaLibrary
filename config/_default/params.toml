@@ -17,21 +17,16 @@ imageEffects.purple = false
 collapsibleMenu = true
 # 使菜单点击只打开子菜单且不会递归打开子菜单下的内容
 alwaysopen=false
-# specific variant parameter for this showcase; you have the choice
-# between many more predefined variants and even can configure your own;
-# see the themes documentation
-[[themeVariant]]
-  identifier = 'auto'
-  name = 'Auto'
-  auto = [ 'learn', 'neon' ]
-[[themeVariant]]
-  identifier = 'neon'
-  name = 'Dark'
+additionalContentLanguage = ['zh']
+
+# 沿用已保存的主题标识，自定义配色见 assets/css/theme-*.css。
 [[themeVariant]]
   identifier = 'learn'
-  name = 'Light'
+  name = '浅色'
 [[themeVariant]]
-  identifier = 'zen-dark'
-  name = 'zen-dark'
-
-additionalContentLanguage = ['zh']
+  identifier = 'neon'
+  name = '深色'
+[[themeVariant]]
+  identifier = 'auto'
+  name = '跟随系统'
+  auto = [ 'learn', 'neon' ]

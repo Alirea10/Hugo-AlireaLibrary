@@ -1,0 +1,28 @@
+{{- $pattern := default "" (.Get "rows") -}}
+{{- $rows := split $pattern "/" -}}
+{{- $columns := len (index $rows 0) -}}
+{{- if or (not (findRE `^[.#o]+(/[.#o]+)*$` $pattern)) (ne (len (findRE `o` $pattern)) 1) -}}
+  {{- errorf "%s: attack-range rows must contain exactly one origin (o), range tiles (#), and empty spaces (.)" .Position -}}
+{{- end -}}
+{{- range $rows -}}
+  {{- if ne (len .) $columns -}}
+    {{- errorf "%s: attack-range rows must have equal widths" $.Position -}}
+  {{- end -}}
+{{- end -}}
+{{- $step := 26 -}}
+{{- $width := mul $columns $step -}}
+{{- $height := mul (len $rows) $step -}}
+{{- $label := default "攻击范围" (.Get "label") -}}
+<svg class="wiki-attack-range{{ if ne (.Get "align") "start" }} wiki-attack-range--center{{ end }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{ $width }} {{ $height }}" width="{{ $width }}" height="{{ $height }}" role="img" aria-label="{{ $label }}">
+  {{- range $row, $tiles := $rows }}
+    {{- range $column, $tile := split $tiles "" }}
+      {{- $x := mul $column $step -}}
+      {{- $y := mul $row $step -}}
+      {{- if eq $tile "o" }}
+        <rect class="wiki-range-origin" x="{{ add $x 1 }}" y="{{ add $y 1 }}" width="22" height="22" fill="#28614c" />
+      {{- else if eq $tile "#" }}
+        <rect class="wiki-range-tile" x="{{ add $x 2 }}" y="{{ add $y 2 }}" width="20" height="20" fill="none" stroke="#53655c" stroke-width="2" />
+      {{- end }}
+    {{- end }}
+  {{- end }}
+</svg>

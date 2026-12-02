@@ -1,4 +1,8 @@
-{{- partial "shortcodes/piratify.html" (dict
-  "page" .
-  "pagefield" "TableOfContents"
-) }}
+{{- if and .IsPage .Params.operator_preview }}
+  {{- .Fragments.ToHTML 2 4 false }}
+{{- else }}
+  {{- partial "shortcodes/piratify.html" (dict
+    "page" .
+    "pagefield" "TableOfContents"
+  ) }}
+{{- end }}

@@ -1,0 +1,14 @@
+{{- define "storeOutputFormat" }}
+  {{- .Store.Set "relearnOutputFormat" "html" }}
+{{- end }}
+{{- define "body" }}
+  {{- $isBetaPreview := and (eq (lower .Section) "beta") .Params.operator_preview }}
+  {{- if and .IsPage (or (eq .Section "档案") $isBetaPreview) }}
+    {{- partial "wiki/operator.html" . }}
+  {{- else }}
+    {{- partial "bodys/single.html" . }}
+  {{- end }}
+{{- end }}
+{{- define "menu" }}
+  {{- partial "menu.html" . }}
+{{- end }}

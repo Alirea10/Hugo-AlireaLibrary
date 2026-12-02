@@ -1,0 +1,5 @@
+{{- $group := printf "wiki-skill-rank-%s" (md5 .Page.RelPermalink) -}}
+{{- if .Parent -}}
+  {{- $group = partial "wiki/skill-rank-group.html" .Parent -}}
+{{- end -}}
+{{- return (printf "%s-%d" $group .Ordinal) -}}

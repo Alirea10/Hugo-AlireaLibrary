@@ -1,0 +1,7 @@
+{{- if .Params -}}
+  {{- partial "wiki/rarity.html" (dict "count" (.Get 0)) -}}
+{{- else -}}
+  {{- with .Page.Params.rarity -}}
+    <span class="wiki-lead-rarity">{{ partial "wiki/rarity.html" (dict "count" .) }}</span>
+  {{- end -}}
+{{- end -}}

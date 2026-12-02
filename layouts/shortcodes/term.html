@@ -1,0 +1,23 @@
+{{- define "wiki-term-id" -}}
+  {{- if .Parent -}}
+    {{- template "wiki-term-id" .Parent -}}
+  {{- else -}}
+    wiki-term-{{- md5 .Page.RelPermalink -}}
+  {{- end -}}
+  -{{- .Ordinal -}}
+{{- end -}}
+{{- $term := .Get 0 -}}
+{{- $label := default $term (.Get 1) -}}
+{{- with index site.Data.terms $term -}}
+  {{- $definition := . -}}
+  {{- $prts := "" -}}
+  {{- $source := "" -}}
+  {{- if reflect.IsMap . -}}
+    {{- $definition = .definition -}}
+    {{- $prts = .prts | default "" -}}
+    {{- $source = .source | default "" -}}
+  {{- end -}}
+  <button class="wiki-term" type="button" popovertarget="{{ template "wiki-term-id" $ }}" aria-describedby="{{ template "wiki-term-id" $ }}-text" title="{{ $definition }}">{{ $label }}</button><span class="wiki-term-definition" role="{{ if $source }}group{{ else }}tooltip{{ end }}" id="{{ template "wiki-term-id" $ }}" popover{{ with $prts }} data-prts-term="{{ . }}"{{ end }}><span class="wiki-term-text" id="{{ template "wiki-term-id" $ }}-text">{{ $definition }}</span>{{ with $source }}<a class="wiki-term-source" href="{{ . }}" target="_blank" rel="noopener noreferrer">PRTS 原文</a>{{ end }}</span>
+{{- else -}}
+  {{- errorf "%s: unknown term %q (see data/terms.yaml)" .Position $term -}}
+{{- end -}}

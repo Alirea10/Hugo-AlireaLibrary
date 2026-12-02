@@ -1,0 +1,5 @@
+{{- $tone := default "blue" (string .tone) -}}
+{{- if not (in (slice "blue" "red" "yellow") $tone) -}}
+  {{- errorf "%s: %s color must be blue, red or yellow, received %q" .position .shortcode $tone -}}
+{{- end -}}
+{{- return $tone -}}

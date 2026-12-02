@@ -1,0 +1,44 @@
+:root {
+  --PRIMARY-color: var(--wiki-accent);
+  --SECONDARY-color: var(--wiki-accent);
+  --ACCENT-color: var(--wiki-accent);
+
+  --MAIN-BG-color: var(--wiki-bg);
+  --MAIN-TEXT-color: var(--wiki-ink);
+  --MAIN-LINK-color: var(--wiki-accent);
+  --MAIN-LINK-HOVER-color: var(--wiki-accent-strong);
+  --MAIN-TOPBAR-BORDER-color: var(--wiki-line);
+
+  --CODE-BLOCK-color: var(--wiki-ink);
+  --CODE-BLOCK-BG-color: var(--wiki-surface);
+  --CODE-BLOCK-BORDER-color: var(--wiki-line);
+  --CODE-INLINE-color: var(--wiki-ink);
+  --CODE-INLINE-BG-color: var(--wiki-soft);
+  --CODE-INLINE-BORDER-color: var(--wiki-line);
+
+  --MENU-BORDER-color: var(--wiki-line);
+  --MENU-TOPBAR-BORDER-color: var(--wiki-line);
+  --MENU-TOPBAR-SEPARATOR-color: var(--wiki-line);
+  --MENU-HEADER-color: var(--wiki-ink);
+  --MENU-HEADER-BG-color: var(--wiki-surface);
+  --MENU-HEADER-BORDER-color: var(--wiki-line);
+  --MENU-SEARCH-color: var(--wiki-muted);
+  --MENU-SEARCH-BG-color: var(--wiki-bg);
+  --MENU-SEARCH-BORDER-color: var(--wiki-line);
+  --MENU-HOME-LINK-color: var(--wiki-muted);
+  --MENU-HOME-LINK-HOVER-color: var(--wiki-accent-strong);
+  --MENU-HOME-TOP-SEPARATOR-color: var(--wiki-line);
+  --MENU-HOME-SEPARATOR-color: var(--wiki-line);
+  --MENU-SECTIONS-BG-color: var(--wiki-surface);
+  --MENU-SECTIONS-ACTIVE-BG-color: var(--wiki-soft);
+  --MENU-SECTIONS-LINK-color: var(--wiki-muted);
+  --MENU-SECTIONS-LINK-HOVER-color: var(--wiki-accent-strong);
+  --MENU-SECTION-ACTIVE-CATEGORY-color: var(--wiki-ink);
+  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: var(--wiki-soft);
+  --MENU-SECTION-SEPARATOR-color: var(--wiki-line);
+
+  --BOX-CAPTION-color: var(--wiki-bg);
+  --BOX-BG-color: var(--wiki-surface);
+  --BOX-TEXT-color: var(--wiki-ink);
+  --BOX-NEUTRAL-color: var(--wiki-accent);
+}

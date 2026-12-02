@@ -1,0 +1,17 @@
+{{- define "storeOutputFormat" }}
+  {{- .Store.Set "relearnOutputFormat" "html" }}
+{{- end }}
+{{- define "body" }}
+  {{- if .IsHome }}
+    {{- partial "wiki/home.html" . }}
+  {{- else if and .IsSection (eq .Section "档案") .Parent.IsHome }}
+    <article class="default">
+      {{- partial "wiki/archive.html" . }}
+    </article>
+  {{- else }}
+    {{- partial "bodys/single.html" . }}
+  {{- end }}
+{{- end }}
+{{- define "menu" }}
+  {{- partial "menu.html" . }}
+{{- end }}
