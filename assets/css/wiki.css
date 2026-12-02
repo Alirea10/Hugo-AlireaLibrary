@@ -1,0 +1,417 @@
+:root {
+  --wiki-display: Georgia, "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --wiki-sans: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+  --MENU-WIDTH-L: 15.5rem;
+  --MAIN-WIDTH-MAX: 99rem;
+}
+
+@media print {
+  :root {
+    --wiki-bg: var(--INTERNAL-PRINT-MAIN-BG-color);
+    --wiki-surface: var(--wiki-bg);
+    --wiki-ink: var(--INTERNAL-PRINT-MAIN-TEXT-color);
+    --wiki-muted: color-mix(in srgb, var(--wiki-ink) 75%, var(--wiki-bg));
+    --wiki-line: color-mix(in srgb, var(--wiki-ink) 20%, var(--wiki-bg));
+    --wiki-soft: color-mix(in srgb, var(--wiki-ink) 8%, var(--wiki-bg));
+    --wiki-accent: var(--wiki-muted);
+    --wiki-accent-strong: var(--wiki-ink);
+  }
+}
+
+body {
+  background-color: var(--wiki-bg);
+  color: var(--wiki-ink);
+  font-family: var(--wiki-sans);
+}
+
+#R-body :is(h1, h2, h3, h4, h5, h6, .article-subheading),
+#R-body :is(h1, h2, h3, h4, h5, h6) :is(a, strong, em) {
+  color: var(--wiki-ink);
+  text-shadow: none;
+}
+
+#R-body :is(h1, h2, h3, h4, h5, h6) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#R-body a,
+#R-body .topbar-button button {
+  color: var(--wiki-accent);
+}
+
+#R-body a:is(:hover, :focus-visible),
+#R-body .topbar-button button:is(:hover, :focus-visible) {
+  color: var(--wiki-accent-strong);
+}
+
+#R-body article :is(p, li, dd, td) a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+::selection {
+  background: var(--wiki-ink);
+  color: var(--wiki-bg);
+}
+
+mark {
+  background: color-mix(in srgb, var(--wiki-ink) 18%, var(--wiki-bg));
+  color: var(--wiki-ink);
+  font-weight: 650;
+}
+
+.autocomplete-suggestions {
+  background: var(--wiki-surface);
+  border-color: var(--wiki-line);
+  color-scheme: inherit;
+}
+
+.autocomplete-suggestion,
+.autocomplete-suggestion b {
+  color: var(--wiki-ink);
+}
+
+.autocomplete-suggestion b {
+  font-weight: 700;
+}
+
+.autocomplete-suggestion:is(.selected, :hover, :focus, :active),
+#R-searchresults .autocomplete-suggestion:is(.selected, :hover, :focus, :active) > .context {
+  background: var(--wiki-soft);
+  color: var(--wiki-ink);
+}
+
+.autocomplete-suggestion:is(.selected, :hover, :focus, :active) > .context {
+  background: transparent;
+  color: inherit;
+}
+
+#R-body-inner {
+  padding-inline: clamp(1rem, 3.1vw, 3.25rem);
+}
+
+#R-topbar {
+  background: var(--wiki-bg);
+  border-bottom-color: var(--wiki-line);
+}
+
+#R-sidebar {
+  background: var(--wiki-surface);
+  border-inline-end: 1px solid var(--wiki-line);
+  color: var(--wiki-muted);
+  font-size: 0.875rem;
+}
+
+#R-sidebar #R-header-wrapper {
+  background: var(--wiki-surface);
+  padding: 1.5rem 0.875rem 0.875rem;
+}
+
+#R-sidebar #R-header-topbar {
+  border-color: transparent;
+  pointer-events: none;
+}
+
+#R-sidebar #R-header {
+  margin-block-end: 0.9rem;
+  padding: 0;
+  text-align: start;
+}
+
+#R-sidebar .wiki-brand {
+  align-items: center;
+  color: var(--wiki-ink);
+  display: inline-flex;
+  font-family: Georgia, serif;
+  font-size: 1.16rem;
+  font-weight: 700;
+  gap: 0.65rem;
+  padding-inline: 0.15rem;
+  white-space: nowrap;
+}
+
+#R-sidebar .wiki-brand > span {
+  color: inherit;
+}
+
+#R-sidebar .wiki-brand > .wiki-brand-mark {
+  align-items: center;
+  background: var(--wiki-ink);
+  border-radius: 0.5rem;
+  color: var(--wiki-bg);
+  display: inline-grid;
+  font-size: 1.15rem;
+  font-style: italic;
+  height: 2.1rem;
+  justify-items: center;
+  width: 2.1rem;
+}
+
+#R-sidebar .searchbox {
+  background: var(--wiki-bg);
+  border-color: var(--wiki-line);
+  border-radius: 0.5rem;
+}
+
+#R-sidebar .searchbox :is(input, button, i) {
+  color: var(--wiki-muted);
+}
+
+#R-sidebar .searchbox input::placeholder {
+  color: var(--wiki-muted);
+  opacity: 1;
+}
+
+#R-sidebar #R-homelinks {
+  background: var(--wiki-surface);
+}
+
+#R-sidebar :is(a, span, select, .menu-control, .collapsible-menu label) {
+  color: var(--wiki-muted);
+  text-shadow: none;
+}
+
+body #R-sidebar :is(a:hover, select:hover, .menu-control:hover, .collapsible-menu li:not(.active) > label:hover),
+body #R-sidebar li.active > :is(a, label, span) {
+  color: var(--wiki-accent-strong);
+  text-shadow: none;
+}
+
+body #R-sidebar :is(#R-homelinks, #R-content-wrapper) li.active > a {
+  background: var(--wiki-soft);
+  border-color: transparent;
+  color: var(--wiki-accent-strong);
+  font-weight: 650;
+}
+
+#R-sidebar ul.enlarge > li:is(.parent, .active) {
+  background: var(--wiki-soft);
+}
+
+#R-sidebar :is(a, select, .menu-control):focus-visible,
+#R-body :is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--wiki-accent);
+  outline-offset: 2px;
+}
+
+#R-sidebar hr {
+  border-color: var(--wiki-line);
+}
+
+#R-sidebar #R-footer {
+  color: var(--wiki-muted);
+  font-size: 0.75rem;
+  margin-block-start: 0.75rem;
+}
+
+.wiki-operator {
+  margin-block-start: clamp(1.4rem, 3.5vw, 2.5rem);
+}
+
+.wiki-operator-grid {
+  display: grid;
+  gap: 1.1rem 1.8rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wiki-operator-card {
+  background: var(--wiki-surface);
+  border: 1px solid var(--wiki-line);
+  border-inline-start: 4px solid var(--wiki-accent);
+  border-radius: 0.85rem;
+  min-width: 0;
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+
+.wiki-operator-card .wiki-operator-code {
+  color: var(--wiki-accent);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.83rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.35rem;
+}
+
+#R-body .wiki-operator-card h1 {
+  font-family: var(--wiki-display);
+  font-size: clamp(1.9rem, 4.6vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.wiki-operator-facts {
+  border-top: 1px solid var(--wiki-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem clamp(1.4rem, 4vw, 3rem);
+  margin: 1.15rem 0 0;
+  padding: 0.8rem 0 0;
+}
+
+.wiki-operator-facts dt {
+  color: var(--wiki-muted);
+  font-size: 0.76rem;
+  font-style: normal;
+  margin: 0 0 0.15rem;
+}
+
+.wiki-operator-facts dd {
+  display: block;
+  font-size: 0.97rem;
+  font-weight: 650;
+  margin: 0;
+}
+
+.wiki-operator-toc,
+.wiki-operator-toc-mobile {
+  background: var(--wiki-surface);
+  border: 1px solid var(--wiki-line);
+  border-radius: 0.75rem;
+  color: var(--wiki-muted);
+  font-size: 0.875rem;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+}
+
+.wiki-operator-toc {
+  display: none;
+}
+
+.wiki-operator-toc p,
+.wiki-operator-toc-mobile summary {
+  color: var(--wiki-ink);
+  font-weight: 700;
+  margin: 0;
+}
+
+.wiki-operator-toc-mobile summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.wiki-operator-toc-mobile summary::after {
+  border: solid var(--wiki-accent);
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  height: 0.45rem;
+  margin-inline-end: 0.2rem;
+  transform: rotate(45deg);
+  width: 0.45rem;
+}
+
+.wiki-operator-toc-mobile[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.wiki-operator :is(.wiki-operator-toc, .wiki-operator-toc-mobile) ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding-inline-start: 0;
+}
+
+.wiki-operator :is(.wiki-operator-toc, .wiki-operator-toc-mobile) li ul {
+  border-inline-start: 1px solid var(--wiki-line);
+  margin: 0.1rem 0 0.1rem 0.15rem;
+  padding-inline-start: 0.65rem;
+}
+
+#R-body .wiki-operator :is(.wiki-operator-toc, .wiki-operator-toc-mobile) a {
+  color: var(--wiki-muted);
+  display: block;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  padding-block: 0.16rem;
+}
+
+#R-body .wiki-operator :is(.wiki-operator-toc, .wiki-operator-toc-mobile) a:hover {
+  color: var(--wiki-accent-strong);
+}
+
+.wiki-operator-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-block-end: 1.25rem;
+}
+
+.wiki-operator-has-rarity .wiki-lead-rarity {
+  display: none;
+}
+
+#R-body .wiki-operator-body > :is(h1, h2) {
+  border-bottom: 1px solid var(--wiki-line);
+  font-size: clamp(1.4rem, 2.7vw, 1.75rem);
+  font-weight: 700;
+  margin: 2rem 0 0.9rem;
+  padding-block-end: 0.4rem;
+  text-align: start;
+}
+
+#R-body .wiki-operator-body > :is(h1, h2):first-child {
+  margin-block-start: 0.6rem;
+}
+
+#R-body .wiki-operator-body :is(h3, h4) {
+  font-size: 1.16rem;
+  font-weight: 700;
+  margin-block: 1.4rem 0.6rem;
+}
+
+.wiki-operator-body :is(h1, h2, h3, h4, h5, h6):target {
+  scroll-margin-top: 0.75rem;
+}
+
+#R-body .wiki-operator-body :is(table, th, td) {
+  border-color: var(--wiki-line);
+}
+
+#R-body .wiki-operator-body table {
+  background: var(--wiki-surface);
+  font-size: 0.92rem;
+  margin-block: 0.8rem 1.1rem;
+  max-width: 100%;
+}
+
+#R-body .wiki-operator-body th {
+  background: var(--wiki-soft);
+  color: var(--wiki-ink);
+}
+
+.wiki-operator-body .footline {
+  color: var(--wiki-muted);
+}
+
+@media (min-width: 68rem) {
+  .wiki-operator-with-toc {
+    grid-template-columns: minmax(0, 1fr) clamp(10.5rem, 15vw, 13.25rem);
+  }
+
+  .wiki-operator-toc {
+    align-self: start;
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+    position: sticky;
+    top: 1rem;
+  }
+
+  .wiki-operator-toc-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  #R-body .wiki-operator-body table {
+    display: block;
+    overflow-x: auto;
+    width: max-content;
+  }
+}

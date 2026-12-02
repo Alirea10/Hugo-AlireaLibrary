@@ -1,0 +1,100 @@
+{{- $body := string .Content }}
+{{- $legacyTitle := partial "title.gotmpl" (dict "page" .) }}
+{{- $pageAnchor := $legacyTitle | plainify | anchorize }}
+{{- $headingAnchor := $pageAnchor }}
+{{- $cardLayout := .Params.operator_preview }}
+{{- $isPreview := and (eq (lower .Section) "beta") $cardLayout }}
+{{- $archiveSection := .CurrentSection }}
+{{- $original := false }}
+{{- if $isPreview }}
+  {{- with .Params.preview_of }}
+    {{- with site.GetPage . }}
+      {{- $original = . }}
+      {{- $archiveSection = .CurrentSection }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $code := "" }}
+{{- with findRE `^[A-Za-z]+[0-9]+` .Title 1 }}{{- $code = index . 0 }}{{- end }}
+{{- $name := strings.TrimPrefix $code .Title | strings.TrimSpace }}
+{{- if not $name }}{{- $name = .Title }}{{- end }}
+{{- $branch := .Params.branch }}
+{{- if not $branch }}
+  {{- /* The first value in the standard 分支/描述 table is the branch name. */}}
+  {{- $branchPattern := `(?m)^##[ \t]+分支[ \t]*\r?\n\s*\|[ \t]*分支[ \t]*\|[ \t]*描述[ \t]*\|[ \t]*\r?\n\|[ \t:|-]+\r?\n\|([^|\r\n]*)\|` }}
+  {{- with findRESubmatch $branchPattern .RawContent 1 }}
+    {{- $branch = index (index . 0) 1 | strings.TrimSpace }}
+  {{- end }}
+{{- end }}
+
+{{- /* Move the first name heading into the card while retaining its original anchor. */}}
+{{- $headingPattern := `(?s)<h1 id="([^"]+)">(.+?)</h1>` }}
+{{- with findRESubmatch $headingPattern $body 1 }}
+  {{- $heading := index . 0 }}
+  {{- $headingAnchor = index $heading 1 }}
+  {{- $headingText := index $heading 2 | plainify | htmlUnescape | strings.TrimSpace }}
+  {{- if and $headingText (ne $headingText "名字") }}
+    {{- $name = replaceRE `\s+` " " $headingText }}
+  {{- end }}
+  {{- $body = replaceRE $headingPattern "" $body 1 }}
+{{- end }}
+
+{{- $toc := partial "toc-class.html" . }}
+{{- $showToc := and (not (.Param "disableToc")) (ne ($toc | plainify | strings.TrimSpace) "") }}
+<article class="wiki-operator{{ if $cardLayout }} wiki-operator-preview{{ end }}">
+  <div class="wiki-operator-grid{{ if $showToc }} wiki-operator-with-toc{{ end }}">
+    <header class="wiki-operator-card"{{ if ne $headingAnchor $pageAnchor }} id="{{ $pageAnchor }}"{{ end }}>
+      {{- with $code }}<p class="wiki-operator-code">{{ . }}</p>{{ end }}
+      <h1 id="{{ $headingAnchor }}">{{ $name }}</h1>
+      {{- if $cardLayout }}
+        {{- with .Description }}<p class="wiki-operator-summary">{{ . }}</p>{{ end }}
+      {{- end }}
+      <dl class="wiki-operator-facts" aria-label="干员资料">
+        {{- with $archiveSection }}
+          <div>
+            <dt>所属档案</dt>
+            <dd><a href="{{ partial "permalink.gotmpl" (dict "to" .) }}">{{ .LinkTitle }}</a></dd>
+          </div>
+        {{- end }}
+        {{- with $branch }}
+          <div>
+            <dt>分支</dt>
+            <dd>{{ . }}</dd>
+          </div>
+        {{- end }}
+        {{- with .Params.rarity }}
+          <div>
+            <dt>星级</dt>
+            <dd>{{ partial "wiki/rarity.html" (dict "count" .) }}</dd>
+          </div>
+        {{- end }}
+      </dl>
+      {{- $hasSkills := and $cardLayout (.Fragments.Identifiers.Contains "技能") }}
+      {{- $hasDossier := and $cardLayout (.Fragments.Identifiers.Contains "干员档案") }}
+      {{- if or $hasSkills $hasDossier $original }}
+        <nav class="wiki-operator-jumps" aria-label="档案阅读入口">
+          {{- if $hasSkills }}<a href="#技能">看技能</a>{{ end }}
+          {{- if $hasDossier }}<a href="#干员档案">读干员档案</a>{{ end }}
+          {{- with $original }}
+            <a href="{{ partial "permalink.gotmpl" (dict "to" .) }}">查看原档案</a>
+          {{- end }}
+        </nav>
+      {{- end }}
+    </header>
+    {{- if $showToc }}
+      <aside class="wiki-operator-toc" aria-label="本页目录">
+        <p>本页目录</p>
+        {{ $toc }}
+      </aside>
+      <details class="wiki-operator-toc-mobile">
+        <summary>本页目录</summary>
+        {{ $toc }}
+      </details>
+    {{- end }}
+    <div class="wiki-operator-body{{ with .Params.rarity }} wiki-operator-has-rarity{{ end }}">
+      {{- partial "content-lead.html" . }}
+      {{ $body | safeHTML }}
+      <footer class="footline">{{ partial "content-footer.html" . }}</footer>
+    </div>
+  </div>
+</article>

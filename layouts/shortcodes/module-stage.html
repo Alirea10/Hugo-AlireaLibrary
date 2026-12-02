@@ -1,0 +1,19 @@
+{{- $level := strings.TrimSpace (string (.Get "level")) -}}
+{{- if not $level -}}
+  {{- errorf "%s: module-stage requires a level" .Position -}}
+{{- end -}}
+<div class="wiki-module-stage">
+  <div class="wiki-module-stage-heading">
+    <strong>{{ $level }} 级</strong>
+    {{- with .Get "stats" }}
+      <ul class="wiki-module-stats" aria-label="属性加成">
+        {{- range split . "|" }}
+          {{- with strings.TrimSpace . }}<li>{{ . }}</li>{{ end }}
+        {{- end }}
+      </ul>
+    {{- end }}
+  </div>
+  <div class="wiki-module-effect">
+    {{- .Page.RenderString (dict "display" "block") .Inner }}
+  </div>
+</div>

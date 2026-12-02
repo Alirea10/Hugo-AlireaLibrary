@@ -1,0 +1,34 @@
+{{- $recovery := .Get "recovery" -}}
+{{- $trigger := .Get "trigger" -}}
+{{- $initial := partial "wiki/skill-levels.html" (dict "text" (.Get "initial") "field" "initial" "position" .Position) -}}
+{{- $cost := partial "wiki/skill-levels.html" (dict "text" (.Get "cost") "field" "cost" "position" .Position) -}}
+{{- $duration := partial "wiki/skill-levels.html" (dict "text" (.Get "duration") "field" "duration" "position" .Position) -}}
+{{- $body := .Page.RenderString (dict "display" "block") .Inner -}}
+{{- $showRanks := or (eq (len $initial) 4) (eq (len $cost) 4) (eq (len $duration) 4) (strings.Contains $body `class="wiki-rank-value"`) -}}
+{{- $baseLabel := default "7" (.Get "baseLabel") -}}
+<div class="wiki-skill">
+  {{- if $showRanks }}
+    {{- $group := partial "wiki/skill-rank-group.html" . }}
+    <fieldset class="wiki-skill-ranks" hidden>
+      <legend>技能等级</legend>
+      <div class="wiki-skill-rank-options">
+        {{- range $i, $label := slice $baseLabel "Rank1" "Rank2" "Rank3" }}
+          <label>
+            <input type="radio" name="{{ $group }}" data-wiki-skill-rank="{{ $i }}"{{ if eq $i 3 }} checked{{ end }}>
+            <span>{{ $label }}</span>
+          </label>
+        {{- end }}
+      </div>
+    </fieldset>
+  {{- end }}
+  {{- if or $recovery $trigger $initial $cost $duration }}
+    <ul class="wiki-skill-meta">
+      {{- with $recovery }}<li>{{ . }}</li>{{ end }}
+      {{- with $trigger }}<li>{{ . }}</li>{{ end }}
+      {{- with $initial }}<li>初始技力 {{ partial "wiki/skill-rank-value.html" . }}</li>{{ end }}
+      {{- with $cost }}<li>所需技力 {{ partial "wiki/skill-rank-value.html" . }}</li>{{ end }}
+      {{- with $duration }}<li>持续 {{ partial "wiki/skill-rank-value.html" . }}</li>{{ end }}
+    </ul>
+  {{- end }}
+  {{ $body }}
+</div>

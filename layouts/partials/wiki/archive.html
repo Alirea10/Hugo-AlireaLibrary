@@ -1,0 +1,39 @@
+{{- $organizations := .Sections }}
+<div class="wiki-archive">
+  <header class="wiki-archive-intro">
+    <h1 id="档案" class="wiki-archive-title">{{ .Title }}</h1>
+    <p class="wiki-archive-lead">{{ len .RegularPagesRecursive }} 份已收录档案<span aria-hidden="true"> · </span> 按组织和分组查阅</p>
+    {{- partial "wiki/catalog-search.html" . }}
+  </header>
+
+  {{- with $organizations }}
+  <nav class="wiki-archive-nav" aria-label="跳转到组织">
+    <ul role="list">
+      {{- range . }}
+      <li><a href="#{{ partial "wiki/catalog-anchor.html" . }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- end }}
+
+  {{- with .RegularPages }}
+  <section class="wiki-archive-group" aria-labelledby="wiki-archive-ungrouped">
+    <h2 id="wiki-archive-ungrouped" class="wiki-catalog-heading">未分组档案</h2>
+    {{- partial "wiki/catalog-records.html" . }}
+  </section>
+  {{- end }}
+
+  {{- range $organizations }}
+    {{- partial "wiki/catalog-branch.html" (dict "page" . "root" true) }}
+  {{- end }}
+
+  {{- if .Content }}
+  <details class="wiki-archive-original">
+    <summary>手工档案目录</summary>
+    <div class="wiki-catalog-original-content">
+      <p class="wiki-archive-original-note">保留最初整理的目录，其中包含尚未转录的条目。</p>
+      {{- partial "article-content.html" . }}
+    </div>
+  </details>
+  {{- end }}
+</div>

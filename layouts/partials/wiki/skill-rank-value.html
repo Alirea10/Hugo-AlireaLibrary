@@ -1,0 +1,9 @@
+{{- if eq (len .) 4 -}}
+  <span class="wiki-rank-value">
+    {{- range $i, $value := . -}}
+      <span data-wiki-rank-value="{{ $i }}"{{ if ne $i 3 }} hidden{{ end }}>{{ $value }}</span>
+    {{- end -}}
+  </span>
+{{- else -}}
+  {{- index . 0 -}}
+{{- end -}}

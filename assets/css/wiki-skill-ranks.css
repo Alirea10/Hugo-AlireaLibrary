@@ -1,0 +1,114 @@
+#R-body .wiki-skill-ranks {
+  border: 0;
+  border-block-end: 1px solid var(--wiki-line, #bbb);
+  margin: 0 0 0.75rem;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+.wiki-skill {
+  --wiki-rank-0-display: none;
+  --wiki-rank-1-display: none;
+  --wiki-rank-2-display: none;
+  --wiki-rank-3-display: inline;
+}
+
+.wiki-skill-rank-options {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.wiki-skill-rank-options label {
+  cursor: pointer;
+  position: relative;
+}
+
+.wiki-skill-ranks legend,
+.wiki-skill-rank-options input {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.wiki-skill-rank-options label span {
+  border-block-end: 2px solid transparent;
+  color: var(--wiki-muted, inherit);
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  margin-block-end: -1px;
+  padding: 0.45rem 0.85rem;
+}
+
+.wiki-skill-rank-options label:hover span {
+  color: var(--wiki-ink, inherit);
+  background-color: var(--wiki-soft, transparent);
+}
+
+.wiki-skill-rank-options input:checked + span {
+  border-block-end-color: currentColor;
+  color: var(--wiki-ink, inherit);
+  font-weight: 700;
+}
+
+.wiki-skill-rank-options input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media screen {
+  @supports selector(.wiki-skill:has(*)) {
+    #R-body .wiki-skill-ranks {
+      display: block;
+    }
+
+    .wiki-skill:has(> .wiki-skill-ranks [data-wiki-skill-rank="0"]:checked) {
+      --wiki-rank-0-display: inline;
+      --wiki-rank-3-display: none;
+    }
+
+    .wiki-skill:has(> .wiki-skill-ranks [data-wiki-skill-rank="1"]:checked) {
+      --wiki-rank-1-display: inline;
+      --wiki-rank-3-display: none;
+    }
+
+    .wiki-skill:has(> .wiki-skill-ranks [data-wiki-skill-rank="2"]:checked) {
+      --wiki-rank-2-display: inline;
+      --wiki-rank-3-display: none;
+    }
+  }
+}
+
+.wiki-rank-value [data-wiki-rank-value="0"] { display: var(--wiki-rank-0-display, none); }
+.wiki-rank-value [data-wiki-rank-value="1"] { display: var(--wiki-rank-1-display, none); }
+.wiki-rank-value [data-wiki-rank-value="2"] { display: var(--wiki-rank-2-display, none); }
+.wiki-rank-value [data-wiki-rank-value="3"] { display: var(--wiki-rank-3-display, inline); }
+
+.wiki-value--red {
+  color: #a12839;
+  color: light-dark(#a12839, #ff9cab);
+}
+
+.wiki-value--yellow {
+  display: block;
+  color: #795b0d;
+  color: light-dark(#795b0d, #f4d46d);
+}
+
+.wiki-skill-note {
+  border-inline-start: 2px solid var(--wiki-line, #bbb);
+  color: var(--wiki-muted, inherit);
+  font-size: 0.9em;
+  padding-inline-start: 0.7rem;
+}
+
+#R-body .wiki-skill-note > p {
+  margin-block: 0;
+}
+
+@media print {
+  .wiki-value { color: inherit; }
+}

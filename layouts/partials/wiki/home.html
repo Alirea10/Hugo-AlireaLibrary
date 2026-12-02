@@ -1,0 +1,82 @@
+{{- $archive := .Site.GetPage "/档案" }}
+{{- $beta := .Site.GetPage "/beta" }}
+{{- $info := .Site.GetPage "/信息" }}
+{{- $organizationNotes := dict
+  "/档案/罗德岛" "独立创作的干员与罗德岛分组"
+  "/档案/浮空之梦" "围绕梦境展开的角色与机制"
+  "/档案/七宗罪" "以七种罪行为概念的干员小队"
+  "/档案/未见篇章" "平行世界与跨作品灵感"
+}}
+<article class="home wiki-home">
+  <section class="wiki-home-hero" aria-labelledby="alirealibrary">
+    <div class="wiki-home-intro">
+      <p class="wiki-home-brand">{{ .Title }}</p>
+      <h1 id="alirealibrary" class="wiki-home-title">大图书馆</h1>
+      <p class="wiki-home-lead">Alirea 的《明日方舟》同人档案馆，收藏自制干员、组织设定与机制笔记。</p>
+      {{- partial "wiki/catalog-search.html" . }}
+      {{- with $archive }}
+      <a class="wiki-catalog-link wiki-home-all" href="{{ partial "permalink.gotmpl" (dict "to" .) }}">浏览全部档案 <span aria-hidden="true">→</span></a>
+      {{- end }}
+    </div>
+    <div class="wiki-home-art" aria-hidden="true">
+      <div class="wiki-home-art-grid"></div>
+      <div class="wiki-home-art-frame"></div>
+      <span class="wiki-home-art-book"></span>
+      <span class="wiki-home-art-book"></span>
+      <span class="wiki-home-art-book"></span>
+      <span class="wiki-home-art-book"></span>
+    </div>
+  </section>
+
+  {{- with $archive }}
+  {{- with .Sections }}
+  <section class="wiki-home-organizations" aria-labelledby="wiki-home-organizations">
+    <div class="wiki-catalog-section-head">
+      <h2 id="wiki-home-organizations" class="wiki-catalog-heading">按组织浏览</h2>
+      <span class="wiki-catalog-count">{{ len $archive.RegularPagesRecursive }} 份已收录档案</span>
+    </div>
+    <ul class="wiki-organization-cards" role="list">
+      {{- range . }}
+      <li>
+        <a class="wiki-organization-card" href="{{ partial "permalink.gotmpl" (dict "to" .) }}">
+          <span class="wiki-organization-card-top">
+            <span class="wiki-organization-icon" aria-hidden="true"><i class="fas fa-folder"></i></span>
+            <span aria-hidden="true">→</span>
+          </span>
+          <span class="wiki-organization-title">{{ .LinkTitle }}</span>
+          {{- with .Description | default (index $organizationNotes .Path) }}
+          <span class="wiki-organization-note">{{ . }}</span>
+          {{- end }}
+          <span class="wiki-catalog-count">{{ len .RegularPagesRecursive }} 份档案</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+  {{- end }}
+
+  {{- if or $beta $info }}
+  <nav class="wiki-home-more" aria-label="其他馆藏">
+    {{- with $beta }}
+    <a href="{{ partial "permalink.gotmpl" (dict "to" .) }}">
+      <span><strong>{{ .LinkTitle }} 草稿</strong><small>尚在打磨的设定、构思与故事</small></span>
+      <span aria-hidden="true">→</span>
+    </a>
+    {{- end }}
+    {{- with $info }}
+    <a href="{{ partial "permalink.gotmpl" (dict "to" .) }}">
+      <span><strong>{{ .LinkTitle }}</strong><small>档案模板与建站资料</small></span>
+      <span aria-hidden="true">→</span>
+    </a>
+    {{- end }}
+  </nav>
+  {{- end }}
+
+  {{- with .Content }}
+  <details class="wiki-home-about">
+    <summary>关于大图书馆</summary>
+    <div class="wiki-catalog-original-content">{{ . }}</div>
+  </details>
+  {{- end }}
+</article>

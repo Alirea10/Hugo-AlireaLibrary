@@ -1,0 +1,22 @@
+{{- $page := .page }}
+{{- $id := partial "wiki/catalog-anchor.html" $page }}
+{{- if .root }}
+<section class="wiki-archive-group" aria-labelledby="{{ $id }}">
+  <div class="wiki-catalog-section-head">
+    <h2 id="{{ $id }}" class="wiki-catalog-heading"><a href="{{ partial "permalink.gotmpl" (dict "to" $page) }}">{{ $page.LinkTitle }}</a></h2>
+    <span class="wiki-catalog-count">{{ len $page.RegularPagesRecursive }} 份档案</span>
+  </div>
+{{- else }}
+<section class="wiki-archive-subgroup" aria-labelledby="{{ $id }}">
+  <h3 id="{{ $id }}" class="wiki-archive-subheading"><a href="{{ partial "permalink.gotmpl" (dict "to" $page) }}">{{ $page.LinkTitle }}</a></h3>
+{{- end }}
+  {{- with $page.RegularPages }}
+    {{- partial "wiki/catalog-records.html" . }}
+  {{- end }}
+  {{- range $page.Sections }}
+    {{- partial "wiki/catalog-branch.html" (dict "page" . "root" false) }}
+  {{- end }}
+  {{- if eq (len $page.RegularPagesRecursive) 0 }}
+  <p class="wiki-archive-empty">暂无已收录档案</p>
+  {{- end }}
+</section>

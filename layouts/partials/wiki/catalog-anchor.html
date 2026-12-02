@@ -1,0 +1,1 @@
+{{- printf "wiki-archive-%s" (.Path | strings.TrimPrefix "/档案/" | replaceRE "/" "-" | anchorize) -}}

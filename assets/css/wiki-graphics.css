@@ -1,0 +1,34 @@
+.wiki-rarity,
+.wiki-attack-range {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.wiki-rarity {
+  vertical-align: middle;
+}
+
+.wiki-rarity circle {
+  fill: var(--wiki-soft, #ececec);
+}
+
+.wiki-rarity polygon {
+  fill: var(--wiki-accent, #3f3f3f);
+}
+
+.wiki-attack-range {
+  display: block;
+  margin-block: 0.85rem;
+}
+
+.wiki-attack-range--center {
+  margin-inline: auto;
+}
+
+.wiki-attack-range rect.wiki-range-origin {
+  fill: var(--wiki-accent, #3f3f3f);
+}
+
+.wiki-attack-range rect.wiki-range-tile {
+  stroke: var(--wiki-muted, #525252);
+}

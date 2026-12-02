@@ -1,0 +1,7 @@
+{{- $values := partial "wiki/skill-levels.html" (dict "text" (.Get 0) "field" "rank" "position" .Position) -}}
+{{- $tone := partial "wiki/skill-value-tone.html" (dict "tone" (.Get 1) "position" .Position "shortcode" "rank") -}}
+{{- if eq (len $values) 4 -}}
+  <strong class="wiki-value wiki-value--{{ $tone }}">{{ partial "wiki/skill-rank-value.html" $values }}</strong>
+{{- else -}}
+  {{- errorf "%s: rank requires four level values" .Position -}}
+{{- end -}}

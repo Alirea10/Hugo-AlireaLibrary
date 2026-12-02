@@ -1,0 +1,39 @@
+{{- $text := strings.TrimSpace (string .text) -}}
+{{- $values := slice -}}
+{{- $number := `^[0-9]+(\.[0-9]+)?$` -}}
+{{- if $text -}}
+  {{- if strings.Contains $text "|" -}}
+    {{- range split $text "|" -}}
+      {{- with strings.TrimSpace . -}}
+        {{- $values = $values | append . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if or (ne (len (split $text "|")) 4) (ne (len $values) 4) -}}
+      {{- errorf "%s: %s requires four nonempty values separated by |" .position .field -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $compact := replace (replace $text "（" "(") "）" ")" -}}
+    {{- $compact = replace $compact "，" "," -}}
+    {{- $pattern := `^([^0-9]*)([0-9.]+)([^0-9()]*)\(([^()]*)\)$` -}}
+    {{- $matches := findRESubmatch $pattern $compact -}}
+    {{- if and $matches (strings.Contains (index (index $matches 0) 4) ",") -}}
+      {{- $parts := index $matches 0 -}}
+      {{- $prefix := index $parts 1 -}}
+      {{- $suffix := index $parts 3 -}}
+      {{- $rest := split (index $parts 4) "," -}}
+      {{- if ne (len $rest) 3 -}}
+        {{- errorf "%s: %s requires three values in parentheses after the level 7 value" .position .field -}}
+      {{- end -}}
+      {{- range slice (index $parts 2) | append $rest -}}
+        {{- $value := strings.TrimSpace . -}}
+        {{- if not (findRE $number $value) -}}
+          {{- errorf "%s: %s compact values must be numbers with a shared prefix and unit; use | for full values" $.position $.field -}}
+        {{- end -}}
+        {{- $values = $values | append (printf "%s%s%s" $prefix $value $suffix) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $values = slice $text -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $values -}}

@@ -1,0 +1,18 @@
+@import "theme-library.css";
+
+:root {
+  --wiki-bg: #141414;
+  --wiki-surface: #1d1d1d;
+  --wiki-ink: #efefef;
+  --wiki-muted: #b8b8b8;
+  --wiki-line: #3b3b3b;
+  --wiki-soft: #282828;
+  --wiki-accent: #d1d1d1;
+  --wiki-accent-strong: #f7f7f7;
+
+  --BROWSER-theme: dark;
+  --CODE-theme: relearn-dark;
+  --MERMAID-theme: dark;
+  --OPENAPI-theme: dark;
+  --OPENAPI-CODE-theme: obsidian;
+}
