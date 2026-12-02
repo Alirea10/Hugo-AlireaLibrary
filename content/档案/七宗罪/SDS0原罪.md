@@ -4,6 +4,7 @@ weight = -1
 rarity = 6
 branch = "特种"
 description = "七罪宗集结的促成者，能借成员的力量施展源石技艺。"
+operator_preview = true
 +++
 
 # 原罪
