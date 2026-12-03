@@ -10,3 +10,4 @@ weight =100
 ## 排版样板
 
 - [圣娅 · 排版预览]({{% relref "seia-preview.md" %}})
+- [莫菲丝 · PRTS 资料样板]({{% relref "morpheus-preview.md" %}})

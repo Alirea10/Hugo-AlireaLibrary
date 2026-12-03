@@ -98,3 +98,12 @@
     </div>
   </div>
 </article>
+{{- if $showToc }}
+  {{- with resources.Get "js/wiki-article-toc.js" }}
+    {{- $script := . }}
+    {{- if not hugo.IsDevelopment }}
+      {{- $script = . | minify | fingerprint }}
+    {{- end }}
+    <script src="{{ $script.RelPermalink }}" defer></script>
+  {{- end }}
+{{- end }}

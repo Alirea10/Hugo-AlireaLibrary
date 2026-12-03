@@ -4,7 +4,13 @@
 {{- end -}}
 <div class="wiki-trait">
   <div class="wiki-trait-branch">
-    <span class="wiki-trait-emblem" aria-hidden="true">✦</span>
+    {{- with .Page.Params.branch_icon }}
+      <span class="wiki-trait-emblem wiki-trait-emblem--image" aria-hidden="true">
+        <img src="{{ . }}" width="24" height="24" alt="">
+      </span>
+    {{- else }}
+      <span class="wiki-trait-emblem" aria-hidden="true">✦</span>
+    {{- end }}
     <span class="wiki-trait-label">分支</span>
     <strong>{{ $branch }}</strong>
   </div>

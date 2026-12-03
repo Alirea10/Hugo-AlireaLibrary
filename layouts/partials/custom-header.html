@@ -9,3 +9,12 @@
     <link rel="stylesheet" href="{{ $stylesheet.RelPermalink }}">
   {{- end }}
 {{- end }}
+{{- if ne (.Store.Get "relearnOutputFormat") "print" }}
+  {{- with resources.Get "js/wiki-sidebar.js" }}
+    {{- $script := . }}
+    {{- if not hugo.IsDevelopment }}
+      {{- $script = . | minify | fingerprint }}
+    {{- end }}
+    <script src="{{ $script.RelPermalink }}" defer></script>
+  {{- end }}
+{{- end }}

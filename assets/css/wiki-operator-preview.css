@@ -125,6 +125,15 @@
   width: 2rem;
 }
 
+.wiki-trait-emblem--image {
+  background: #222;
+}
+
+#R-body .wiki-trait-emblem--image img {
+  display: block;
+  margin: 0;
+}
+
 .wiki-trait-label {
   color: var(--wiki-muted);
   font-size: 0.75rem;

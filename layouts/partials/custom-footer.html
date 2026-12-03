@@ -1,6 +1,9 @@
 {{- if ne (.Store.Get "relearnOutputFormat") "print" }}
   {{- with resources.Get "js/wiki-terms.js" }}
-    {{- $script := . | minify | fingerprint }}
+    {{- $script := . }}
+    {{- if not hugo.IsDevelopment }}
+      {{- $script = . | minify | fingerprint }}
+    {{- end }}
     <script src="{{ $script.RelPermalink }}" defer></script>
   {{- end }}
 {{- end }}

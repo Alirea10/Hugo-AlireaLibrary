@@ -9,6 +9,10 @@ public.6.4.0+tip/
 .idea
 .vscode
 
+# Codex 本地文件和聊天附件
+/.codex/
+/.codex-attachments/
+
 #hugo本体
 hugo.exe
 
