@@ -3,7 +3,7 @@ title = "SDS4懒惰"
 weight = 4
 rarity = 4
 date = 2025-06-04T00:33:32+08:00
-branch = "先锋"
+branch = "懒惰"
 operator_preview = true
 +++
 

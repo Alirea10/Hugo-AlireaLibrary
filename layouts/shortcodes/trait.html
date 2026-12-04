@@ -4,7 +4,7 @@
 {{- end -}}
 <div class="wiki-trait">
   <div class="wiki-trait-branch">
-    {{- with .Page.Params.branch_icon }}
+    {{- with .Page.Params.branch_icon | default (index site.Data.branch_icons $branch) }}
       <span class="wiki-trait-emblem wiki-trait-emblem--image" aria-hidden="true">
         <img src="{{ . }}" width="24" height="24" alt="">
       </span>

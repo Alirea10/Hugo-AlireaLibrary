@@ -2,7 +2,7 @@
 title = "CWA2米莉"
 weight = 2
 rarity = 5
-branch = "术师"
+branch = "轰击术士"
 operator_preview = true
 +++
 

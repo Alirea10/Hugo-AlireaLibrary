@@ -3,7 +3,7 @@ title = "SDS6暴食"
 weight = 6
 rarity = 4
 date = 2025-06-04T00:33:32+08:00
-branch = "医疗"
+branch = "暴食"
 operator_preview = true
 +++
 

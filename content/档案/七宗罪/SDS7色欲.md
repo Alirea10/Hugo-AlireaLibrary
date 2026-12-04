@@ -3,7 +3,7 @@ title = "SDS7色欲"
 weight = 7
 rarity = 4
 date = 2025-06-04T00:33:32+08:00
-branch = "术师"
+branch = "色欲"
 operator_preview = true
 +++
 

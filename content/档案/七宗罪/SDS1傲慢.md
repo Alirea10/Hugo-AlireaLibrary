@@ -3,7 +3,7 @@ title = "SDS1傲慢"
 weight = 1
 rarity = 4
 date = 2020-12-25T00:00:00+08:00
-branch = "铁卫"
+branch = "傲慢"
 operator_preview = true
 +++
 

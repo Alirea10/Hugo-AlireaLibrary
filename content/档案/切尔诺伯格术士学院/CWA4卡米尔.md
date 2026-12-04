@@ -2,7 +2,7 @@
 title = "CWA4卡米尔"
 weight = 4
 rarity = 6
-branch = "术师"
+branch = "焚血术师"
 operator_preview = true
 +++
 

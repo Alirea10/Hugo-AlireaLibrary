@@ -3,7 +3,7 @@ title = "SDS5贪婪"
 weight = 5
 rarity = 4
 date = 2025-06-04T00:33:32+08:00
-branch = "特种"
+branch = "贪婪"
 operator_preview = true
 +++
 

@@ -3,7 +3,7 @@ title = "SDS3愤怒"
 weight = 3
 rarity = 4
 date = 2025-06-04T00:33:32+08:00
-branch = "术战者"
+branch = "愤怒"
 operator_preview = true
 +++
 

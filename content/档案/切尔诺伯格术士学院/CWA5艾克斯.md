@@ -2,7 +2,7 @@
 title = "CWA5艾克斯"
 weight = 5
 rarity = 6
-branch = "术师"
+branch = "凝术师"
 operator_preview = true
 +++
 

@@ -3,7 +3,7 @@ title = "SDS2嫉妒"
 weight = 2
 rarity = 4
 date = 2020-12-24T00:00:00+08:00
-branch = "驭法铁卫"
+branch = "嫉妒"
 operator_preview = true
 +++
 
