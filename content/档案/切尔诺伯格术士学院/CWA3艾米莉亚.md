@@ -2,7 +2,7 @@
 title = "CWA3艾米莉亚"
 weight = 3
 rarity = 6
-branch = "术师"
+branch = "中坚术师"
 operator_preview = true
 +++
 

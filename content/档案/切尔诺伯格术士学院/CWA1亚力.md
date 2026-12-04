@@ -2,7 +2,7 @@
 title = "CWA1亚力"
 weight = 1
 rarity = 5
-branch = "术师"
+branch = "扩散术师"
 operator_preview = true
 +++
 
