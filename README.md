@@ -1,17 +1,23 @@
-+++
-archetype = "home"
-title = "AlireaLibrary"
+# AlireaLibrary · 大图书馆
 
-+++
+AlireaLibrary 是 Alirea 的《明日方舟》同人档案站，主要收录自制干员、组织设定和机制笔记。干员档案按组织归类，包含角色资料、技能设计和背景故事。
 
+网站使用 Hugo Extended 和 Relearn 主题构建，档案以 Markdown 编写。
 
-欢迎来到我——Alirea的【大图书馆】。
+## 内容目录
 
-此网页使用 [Hugo ](https://gohugo.io/)搭配主题 [ReLearn ](https://github.com/McShelby/hugo-theme-relearn)生成，如果你也想试试看，可以使用这两个工具
+- `content/档案` 存放干员档案和组织介绍。
+- `content/信息` 存放档案模板和编写说明。
+- `content/Beta` 存放预览内容和排版示例。
 
-尽管目前仍然是由我编写的明日方舟自制干员居多，但是也许未来我会用作别处？
+## 本地预览
 
-如果你感兴趣，可以从[这里]({{% ref "档案" %}})开始阅读我自制的干员目录，~~尽管它们的电子化率不足1%，全是纸质的~~，档案被根据组织分组，【罗德岛】中的干员定义为个人势干员，每一个组织都有一个主页，里面有一些碎碎念和角色机制，如果想要深入了解干员，也许是很值得读一读的
+克隆仓库后，Windows 用户可以运行 `启动本地预览.cmd`。也可以安装 Hugo Extended 0.147.9，再在仓库根目录用以下命令启动预览。
 
-曾经我还写过日志，不知道未来会不会写上来。目标是一周一位干员被创作、一周两位干员被转录。
+```sh
+git config --local core.quotePath false
+hugo server
+```
+
+默认预览地址是 `http://localhost:1313/`。Git 配置用于让 Hugo 读取中文档案路径的提交历史。
 
