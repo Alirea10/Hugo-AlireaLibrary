@@ -23,7 +23,7 @@
   {{- end }}
   {{- if or $recovery $trigger $initial $cost $duration }}
     <ul class="wiki-skill-meta">
-      {{- with $recovery }}<li>{{ . }}</li>{{ end }}
+      {{- with $recovery }}<li data-recovery="{{ strings.TrimSpace . }}">{{ . }}</li>{{ end }}
       {{- with $trigger }}<li>{{ . }}</li>{{ end }}
       {{- with $initial }}<li>初始技力 {{ partial "wiki/skill-rank-value.html" . }}</li>{{ end }}
       {{- with $cost }}<li>所需技力 {{ partial "wiki/skill-rank-value.html" . }}</li>{{ end }}

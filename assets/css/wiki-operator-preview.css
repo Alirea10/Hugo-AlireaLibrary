@@ -193,6 +193,21 @@
   padding: 0.07rem 0.5rem;
 }
 
+.wiki-skill-meta > [data-recovery="自动回复"] {
+  background-color: #8fc31f;
+  color: #182500;
+}
+
+.wiki-skill-meta > [data-recovery="受击回复"] {
+  background-color: #f0c23c;
+  color: #2f2100;
+}
+
+.wiki-skill-meta > [data-recovery="攻击回复"] {
+  background-color: #e46363;
+  color: #311111;
+}
+
 .wiki-module-stage + .wiki-module-stage {
   border-block-start: 1px solid var(--wiki-line);
   margin-block-start: 0.85rem;
