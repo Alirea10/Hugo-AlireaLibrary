@@ -8,10 +8,6 @@
   vertical-align: middle;
 }
 
-.wiki-rarity circle {
-  fill: var(--wiki-soft, #ececec);
-}
-
 .wiki-rarity polygon {
   fill: var(--wiki-accent, #3f3f3f);
 }
