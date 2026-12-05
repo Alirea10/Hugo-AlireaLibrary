@@ -94,7 +94,15 @@
     <div class="wiki-operator-body{{ with .Params.rarity }} wiki-operator-has-rarity{{ end }}">
       {{- partial "content-lead.html" . }}
       {{ $body | safeHTML }}
-      <footer class="footline">{{ partial "content-footer.html" . }}</footer>
+      <footer class="footline">
+        {{- partial "content-footer.html" . }}
+        {{- with .GitInfo }}
+          {{- $lastEdited := .CommitDate | time.In "Asia/Shanghai" }}
+          <div class="wiki-operator-last-edited" id="last-edited">
+            最后编辑 <time datetime="{{ $lastEdited.Format "2006-01-02T15:04:05Z07:00" }}">{{ $lastEdited.Format "2006-01-02 15:04" }}</time>（北京时间）
+          </div>
+        {{- end }}
+      </footer>
     </div>
   </div>
 </article>

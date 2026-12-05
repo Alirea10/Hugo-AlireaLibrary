@@ -1,0 +1,5 @@
+{
+  "buildCommand": "bash scripts/build-pages.sh",
+  "hugoVersion": "0.147.9",
+  "outputDirectory": "public"
+}

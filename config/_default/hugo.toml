@@ -18,6 +18,7 @@ relativeURLs = true # true -> rewrite all site-relative URLs (those with a leadi
 # yeah, well, obviously a mandatory setting for your site, if you want to
 # use this theme ;-)
 theme = 'hugo-theme-relearn'
+enableGitInfo = true
 
 defaultContentLanguage = 'zh-CN'
 # if you want to get rrrid o' ourrr pirrrates nonsense uncomment th' next line
@@ -28,6 +29,10 @@ defaultContentLanguage = 'zh-CN'
 # - `layouts/partials/shortcodes/piratify.html`
 # - `layouts/partials/toc.html`
 # - `layouts/shortcodes/piratify.html`
+
+[frontmatter]
+  # The operator footer uses Git commit dates without changing the site's Lastmod source.
+  lastmod = ['lastmod', 'modified', 'date', 'publishdate', 'pubdate', 'published']
 
 ## add showcase-specific output formats
 [outputs]

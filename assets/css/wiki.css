@@ -633,6 +633,11 @@ body #R-sidebar li.active > :is(a, label, span) {
   color: var(--wiki-muted);
 }
 
+.wiki-operator-last-edited {
+  font-variant-numeric: tabular-nums;
+  margin-block-start: 0.35rem;
+}
+
 @media (min-width: 68rem) {
   .wiki-operator-with-toc {
     grid-template-columns: minmax(0, 1fr) clamp(10.5rem, 15vw, 13.25rem);

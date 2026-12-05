@@ -1,0 +1,12 @@
+{{- with and (not site.Params.hideAuthorName) .Params.LastModifierDisplayName }}
+  {{- $email := and (not site.Params.hideAuthorEmail) $.Params.LastModifierEmail }}
+  <i class="fa-fw fas fa-user"></i> {{ with $email }}<a href="mailto:{{ . }}">{{ end }}{{ . }}{{ with $email }}</a>{{ end }}
+{{- end }}
+{{- with and (not site.Params.hideAuthorDate) .Date }}
+  <i class="fa-fw fas fa-calendar"></i> {{ . | time.Format (site.Params.dateFormat | default ":date_medium") }}
+{{- end }}
+{{- partial "term-list.html" (dict
+  "page" .
+  "taxonomy" "categories"
+  "icon" "layer-group"
+) }}
