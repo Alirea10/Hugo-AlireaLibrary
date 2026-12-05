@@ -163,6 +163,10 @@
     {{- $post := partial "menu-post.html" . }}
     {{- if and $hasVisibleChildren (not $isCrosslink) }}
       {{- $isCollapsible := .Params.collapsibleMenu | default site.Params.collapsibleMenu }}
+      {{- if and .IsSection (not .File) }}
+        {{- $url = "" }}
+      {{- end }}
+      {{- $toggleOnly := and $isCollapsible (not $url) }}
       {{- $currentAlwaysopen := .Params.alwaysopen | default $alwaysopen }}
       {{- if and (not $url) (not $isCollapsible) }}
         {{- $currentAlwaysopen = true }}
@@ -170,24 +174,34 @@
       {{- $entryId := md5 .Path }}
       {{- $isOpen := or $currentAlwaysopen $isSelf $isAncestor }}
             <li class="{{if $isActive }}active {{end}}{{if (or $isSelf $isAncestor) }}parent {{end}}{{if $isHidden }}hidden {{end}}{{if not $url }}headless {{end}}{{if $currentAlwaysopen}}alwaysopen {{end}}" data-nav-id="{{ $url }}">
-      {{- if $isCollapsible }}<input type="checkbox" id="R-section-{{ $entryId }}" aria-controls="R-subsections-{{ $entryId }}"{{ if $isOpen }} checked{{ end }}><label for="R-section-{{ $entryId }}"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">{{ T "Submenu" $title }}</span></label>{{ end }}
-      {{- if $url }}
-        {{- $attributes := partial "_relearn/linkAttributes.gotmpl" (dict "url" $url "page" $currentNode "attributes" (dict "class" "padding")) -}}
-        <a
-          {{- range $k, $v := $attributes }}
-            {{- if $v }}
-              {{- if eq (printf "%T" $v) "bool" }}
-                {{- printf " %s" $k | safeHTMLAttr }}
-              {{- else }}
-                {{- printf " %s=%q" $k $v | safeHTMLAttr }}
-              {{- end }}
-            {{- end }}
-          {{- end }}>
-      {{- else -}}
-        <span class="padding">
+      {{- if $isCollapsible }}
+        <input type="checkbox" id="R-section-{{ $entryId }}" aria-controls="R-subsections-{{ $entryId }}"{{ if $isOpen }} checked{{ end }}>
+        <label for="R-section-{{ $entryId }}"{{ if $toggleOnly }} class="wiki-sidebar-section-toggle"{{ end }}>
+          {{- if $toggleOnly }}<span>{{ $pre }}{{ $title }}{{ $post }}</span>{{ end }}
+          <i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i>
+          {{- if not $toggleOnly }}<span class="a11y-only">{{ T "Submenu" $title }}</span>{{ end }}
+        </label>
       {{- end }}
-      {{- $pre }}{{ $title }}{{ $post }}
-      {{- if $url }}{{ if $showvisitedlinks }}<i class="fa-fw fas fa-check read-icon"></i>{{ end }}</a>{{ else }}</span>{{ end }}<ul id="R-subsections-{{ $entryId }}" class="collapsible-menu">
+      {{- if not $toggleOnly }}
+        {{- if $url }}
+          {{- $attributes := partial "_relearn/linkAttributes.gotmpl" (dict "url" $url "page" $currentNode "attributes" (dict "class" "padding")) -}}
+          <a
+            {{- range $k, $v := $attributes }}
+              {{- if $v }}
+                {{- if eq (printf "%T" $v) "bool" }}
+                  {{- printf " %s" $k | safeHTMLAttr }}
+                {{- else }}
+                  {{- printf " %s=%q" $k $v | safeHTMLAttr }}
+                {{- end }}
+              {{- end }}
+            {{- end }}>
+        {{- else -}}
+          <span class="padding">
+        {{- end }}
+        {{- $pre }}{{ $title }}{{ $post }}
+        {{- if $url }}{{ if $showvisitedlinks }}<i class="fa-fw fas fa-check read-icon"></i>{{ end }}</a>{{ else }}</span>{{ end }}
+      {{- end }}
+      <ul id="R-subsections-{{ $entryId }}" class="collapsible-menu">
       {{- $defaultAlwaysopen := site.Params.alwaysopen | default true }}
       {{- range $entries }}
         {{- $isSubSelf := eq . $currentNode }}

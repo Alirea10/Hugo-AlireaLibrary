@@ -266,7 +266,7 @@ body #R-sidebar li.active > :is(a, label, span) {
   font-size: 0.96rem;
 }
 
-#R-sidebar .collapsible-menu > li.parent > :is(a, span) {
+#R-sidebar .collapsible-menu > li.parent > :is(a, span, .wiki-sidebar-section-toggle) {
   color: var(--wiki-ink);
   font-weight: 650;
 }
@@ -310,6 +310,25 @@ body #R-sidebar li.active > :is(a, label, span) {
   place-items: center;
   position: relative;
   width: auto;
+}
+
+#R-sidebar :is(#R-homelinks, #R-content-wrapper) .collapsible-menu > li > .wiki-sidebar-section-toggle {
+  font-size: inherit;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) var(--wiki-nav-toggle-width);
+  line-height: 1.4;
+}
+
+#R-sidebar :is(#R-homelinks, #R-content-wrapper) .collapsible-menu.enlarge > li > .wiki-sidebar-section-toggle {
+  font-size: 0.96rem;
+  font-weight: 650;
+}
+
+#R-sidebar .wiki-sidebar-section-toggle > span {
+  color: inherit;
+  justify-self: stretch;
+  overflow-wrap: anywhere;
+  padding: 0.35rem 0.7rem;
 }
 
 #R-sidebar .collapsible-menu > li > label::after {

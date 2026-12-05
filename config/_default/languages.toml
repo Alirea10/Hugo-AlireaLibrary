@@ -15,12 +15,7 @@
     landingPageName = '主页'
 
 [[zh-CN.menu.shortcuts]]
-  pre = '<i class="fa-fw fas fa-puzzle-piece"></i> '
-  name = 'Github仓库'
+  pre = '<i class="fa-fw fab fa-github"></i> '
+  name = 'GitHub仓库'
   url = 'https://github.com/Alirea10/Hugo-AlireaLibrary'
   weight = 1
-[[zh-CN.menu.shortcuts]]
-  pre = '<i class="fa-fw fab fa-github"></i> '
-  name = 'Github Web仓库'
-  url = 'https://github.com/Alirea10/Hugo-AlireaLibraryWeb'
-  weight = 2
