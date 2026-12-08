@@ -1,7 +1,7 @@
 +++
 archetype = "chapter"
 title = "七宗罪"
-weight = 3
+weight = 7
 
 +++
 
